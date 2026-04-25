@@ -1,0 +1,80 @@
+### 登录
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+> {% client.global.set("token", response.body.data.token); %}
+
+### 查询客户列表
+GET http://localhost:8080/api/customers
+Authorization: Bearer {{token}}
+
+### 新增客户
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Interview User",
+  "riskLevel": "MEDIUM",
+  "availableBalance": 50000.00,
+  "email": "interview.user@example.com"
+}
+
+### 修改客户
+PUT http://localhost:8080/api/customers/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Alice Updated",
+  "riskLevel": "HIGH",
+  "availableBalance": 88000.00,
+  "email": "alice.updated@example.com"
+}
+
+### 删除客户
+DELETE http://localhost:8080/api/customers/3
+Authorization: Bearer {{token}}
+
+### 查询产品列表
+GET http://localhost:8080/api/products
+Authorization: Bearer {{token}}
+
+### 新增产品
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "code": "WM-DEMO-001",
+  "name": "面试演示稳健组合",
+  "category": "FUND",
+  "riskLevel": "MEDIUM",
+  "nav": 1.2345,
+  "annualYield": 4.80,
+  "enabled": true
+}
+
+### 修改产品
+PUT http://localhost:8080/api/products/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "code": "WM-CASH-001",
+  "name": "现金管理产品-更新版",
+  "category": "CASH",
+  "riskLevel": "LOW",
+  "nav": 1.0100,
+  "annualYield": 2.60,
+  "enabled": true
+}
+
+### 删除产品
+DELETE http://localhost:8080/api/products/3
+Authorization: Bearer {{token}}

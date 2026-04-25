@@ -1,0 +1,50 @@
+name: QualityGuard-CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  commit-risk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout target repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout QualityGuard
+        uses: actions/checkout@v4
+        with:
+          repository: AlinaXiong/sdp_multimodal
+          path: qualityguard
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run commit risk detector
+        run: |
+          PYTHONPATH=qualityguard python -m src.ci.predict_commit \
+            --repo . \
+            --commit HEAD \
+            --output-dir qualityguard-report
+
+      - name: Publish report to job summary
+        if: always()
+        shell: bash
+        run: |
+          report="$(ls qualityguard-report/*.md | head -n 1)"
+          if [ -f "$report" ]; then
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload QualityGuard-CI report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qualityguard-ci-report
+          path: qualityguard-report/

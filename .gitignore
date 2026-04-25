@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+logs/
+wrapper-tmp/
+wrapper.zip
+.qualityguard/
