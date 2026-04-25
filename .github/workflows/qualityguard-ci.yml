@@ -32,7 +32,8 @@ jobs:
           PYTHONPATH=qualityguard python -m src.ci.predict_commit \
             --repo . \
             --commit HEAD \
-            --output-dir qualityguard-report
+            --output-dir qualityguard-report \
+            --fail-on-high
 
       - name: Publish report to job summary
         if: always()
